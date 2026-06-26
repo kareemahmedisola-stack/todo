@@ -129,6 +129,7 @@ input:focus {
   display: flex;
   flex-direction: column;
   margin-bottom: 0.9rem;
+  align-items: center;
 }
 
 .field label {

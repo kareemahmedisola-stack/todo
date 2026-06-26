@@ -50,7 +50,7 @@ npm start
 
 Just open `frontend/login.html` in a browser, or serve the folder with any static server (e.g. VS Code's "Live Server" extension).
 
-> Update `API_BASE_URL` in `frontend/js/config.js` if your backend isn't running on `http://localhost:5000`.
+> Update `API_BASE_URL` in `frontend/js/config.js` if your backend isn't running on `https://todos-zob9.onrender.com`.
 
 ## API Endpoints
 

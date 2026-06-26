@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In | TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <main id="mainContent" class="auth-page">
+    <div class="auth-card">
+
+      <h2 class="page-heading">Log in to your account</h2>
+
+      <!-- Live region so screen readers announce success/error messages -->
+      <p id="formMessage" class="message hidden" role="alert" aria-live="assertive"></p>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="email" required aria-required="true"
+            aria-describedby="loginEmailError" />
+          <span id="loginEmailError" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="loginPassword" name="password" autocomplete="current-password" required
+              aria-required="true" aria-describedby="loginPasswordError" />
+            <button type="button" class="toggle-password" id="toggleLoginPassword" aria-pressed="false">
+              <span aria-hidden="true">👁️</span>
+              <span class="visually-hidden">Show password</span>
+            </button>
+          </div>
+          <span id="loginPasswordError" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="primary-btn" id="loginSubmitBtn">Log In</button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="register.html">Create one here</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+
+</html>

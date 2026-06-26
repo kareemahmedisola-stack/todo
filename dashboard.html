@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <header class="topbar">
+    <h1 class="brand">
+      <span aria-hidden="true">📝</span> TaskFlow
+    </h1>
+    <button id="logoutBtn" class="secondary-btn">Logout</button>
+  </header>
+
+  <main id="mainContent" class="dashboard-content">
+    <!-- User info -->
+    <section class="card user-card" aria-labelledby="userCardHeading">
+      <h2 id="userCardHeading">
+        Welcome back, <span id="userName">...</span>
+        <span aria-hidden="true">👋</span>
+      </h2>
+      <p id="userEmail" class="muted"></p>
+    </section>
+
+    <!-- Add todo -->
+    <section class="card" aria-labelledby="addTaskHeading">
+      <h2 id="addTaskHeading">Add a new task</h2>
+      <form id="addTodoForm" class="todo-form" novalidate>
+        <div class="field full-width">
+          <label for="todoInput" class="visually-hidden">Task description</label>
+          <input
+            type="text"
+            id="todoInput"
+            placeholder="What do you need to do?"
+            required
+            aria-required="true"
+            maxlength="200"
+          />
+        </div>
+        <button type="submit" class="primary-btn">Add Task</button>
+      </form>
+      <p id="todoMessage" class="message hidden" role="alert" aria-live="assertive"></p>
+    </section>
+
+    <!-- Todo list -->
+    <section class="card" aria-labelledby="taskListHeading">
+      <h2 id="taskListHeading">Your tasks</h2>
+      <p id="todoListStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+      <ul id="todoList" class="todo-list" aria-label="Your tasks">
+        <!-- Todos render here -->
+      </ul>
+      <p id="emptyState" class="muted hidden">No tasks yet. Add one above to get started!</p>
+    </section>
+  </main>
+
+  <!-- Edit Todo Modal -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalHeading">
+      <h3 id="editModalHeading">Edit Task</h3>
+      <form id="editTodoForm" novalidate>
+        <label for="editTodoInput" class="visually-hidden">Task description</label>
+        <input type="text" id="editTodoInput" maxlength="200" required aria-required="true" />
+        <div class="modal-actions">
+          <button type="button" id="cancelEditBtn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

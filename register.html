@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | TaskFlow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+  <main id="mainContent" class="auth-page">
+    <div class="auth-card">
+
+      <h2 class="page-heading">Create your account</h2>
+
+      <p id="formMessage" class="message hidden" role="alert" aria-live="assertive"></p>
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <div class="field">
+          <label for="registerName">Full name</label>
+          <input type="text" id="registerName" name="name" autocomplete="name" required aria-required="true"
+            aria-describedby="registerNameError" />
+          <span id="registerNameError" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="registerEmail">Email address</label>
+          <input type="email" id="registerEmail" name="email" autocomplete="email" required aria-required="true"
+            aria-describedby="registerEmailError" />
+          <span id="registerEmailError" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="registerPassword">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="registerPassword" name="password" autocomplete="new-password" required
+              aria-required="true" minlength="6" aria-describedby="registerPasswordHint registerPasswordError" />
+            <button type="button" class="toggle-password" id="toggleRegisterPassword" aria-pressed="false">
+              <span aria-hidden="true">👁️</span>
+              <span class="visually-hidden">Show password</span>
+            </button>
+          </div>
+          <span id="registerPasswordHint" class="field-hint">Must be at least 6 characters.</span>
+          <span id="registerPasswordError" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="primary-btn" id="registerSubmitBtn">Create Account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="login.html">Log in here</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/register.js"></script>
+</body>
+
+</html>

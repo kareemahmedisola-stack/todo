@@ -82,5 +82,5 @@ function clearField() {
   emailError.textContent = "";
   emailInput.removeAttribute("aria-invalid");
   passwordError.textContent = "";
-  passwordInput.removeAttribute("aria-invalid");
+passwordInput.removeAttribute("aria-invalid");
 }

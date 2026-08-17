@@ -20,6 +20,7 @@ const editTodoForm = document.getElementById("editTodoForm");
 const editTodoInput = document.getElementById("editTodoInput");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 
+const user = JSON.parse(localStorage.getItem("user"));
 async function loadUser() {
   const cached = JSON.parse(localStorage.getItem("user"));
   if (cached) {
@@ -82,18 +83,49 @@ async function loadtodos() {
     });
     const data = await res.json();
     rendertodos(data.todos);
-    console.log(data);
   } catch (error) {}
 }
 function rendertodos(todos) {
-  todoListEl.innerHTML = ""
-  if ( todos.length === 0 ) {
-    emptyStateEl.classList.remove( "hidden" )
-    const user = JSON.parse(localStorage.getItem("user"))
-    todoListStatus.textContent = ` ${ user.name } you have no task`
-    return
+  todoListEl.innerHTML = "";
+  if (todos.length === 0) {
+    emptyStateEl.classList.remove("hidden");
+    todoListStatus.textContent = ` ${user.name} you have no task`;
+    return;
   }
+  todoListStatus.textContent = `you have ${todos.length} todos`;
+  emptyStateEl.classList.add("hidden");
+  todos.forEach((todo) => {
+    todoListEl.innerHTML += `<li class="todo-items">
+<input type="checkbox" name="" id="${todo._id}">
+<label for=""></label>
+<span class="todo-title">${todo.title}</span>
+<div class="todo-actions">
+  <button class="edit-btn" id="${todo._id}"q>edit</button>
+  <button class="delete-btn" id="${todo._id}" >delete</button>
+</div>
+</li>`;
+  });
 }
+
+todoListEl.addEventListener("click", async function (e) {
+  if (!e.target.classList.contains("delete-btn")) return;
+  const id = e.target.id;
+  try {
+    const res = await fetch(`https://todos-zob9.onrender.com/api/todos/${id}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+    const data = await res.json();
+    
+    console.log( data );
+    if (res.ok){
+      await loadtodos()
+    }
+  } catch (error) {}
+});
 logoutBtn.addEventListener("click", async function () {
   try {
     await fetch("https://todos-zob9.onrender.com/api/auth/logout", {

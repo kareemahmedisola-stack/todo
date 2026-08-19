@@ -164,7 +164,6 @@ async function loadTodos() {
 
     const data = await res.json();
 
-    console.log("Todos response:", data);
 
     if (!res.ok) {
       console.error("Could not load todos:", data);
@@ -231,7 +230,6 @@ function renderTodos(todos) {
     checkbox.type = "checkbox";
     checkbox.className = "todo-checkbox";
 
-
     checkbox.dataset.id = todo._id;
     checkbox.checked = Boolean(todo.completed);
 
@@ -263,7 +261,7 @@ function renderTodos(todos) {
 
     editButton.type = "button";
     editButton.className = "edit-btn";
-    editButton.dataset.id = todo._id;
+    editButton.id = todo._id;
     editButton.textContent = "Edit";
 
     // DELETE BUTTON
@@ -299,10 +297,7 @@ function renderTodos(todos) {
   });
 }
 
-
-
 todoListEl.addEventListener("change", async function (e) {
-
   if (!e.target.classList.contains("todo-checkbox")) {
     return;
   }
@@ -422,7 +417,6 @@ todoListEl.addEventListener("click", async function (e) {
   }
 });
 
-
 // ======================================================
 // LOGOUT
 // ======================================================
@@ -431,11 +425,36 @@ todoListEl.addEventListener("click", function (e) {
   const id = e.target.id;
   editModal.id = id;
   editModal.classList.remove("hidden");
+  editTodoInput.focus();
 });
 editTodoForm.addEventListener("submit", async function (e) {
   e.preventDefault();
-  const title = editTodoInput.value.trim;
+  const title = editTodoInput.value.trim();
   if (!title) return;
+  console.log(editModal.id);
+  try {
+    const res = await fetch(
+      `https://todos-zob9.onrender.com/api/todos/${editModal.id}`,
+      {
+        method: "PUT",
+        headers: getHeaders(),
+        body: JSON.stringify({
+          title,
+        }),
+      },
+    );
+
+    const data = await res.json();
+    console.log(data);
+    if (res.ok) {
+      await loadTodos();
+      editModal.classList.add("hidden");
+    } else {
+      console.error("Could not edit todo:", data);
+    }
+  } catch (error) {
+    console.error("edit todo error:", error);
+  }
 });
 
 logoutBtn.addEventListener("click", async function () {

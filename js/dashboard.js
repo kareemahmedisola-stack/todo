@@ -426,20 +426,17 @@ todoListEl.addEventListener("click", async function (e) {
 // ======================================================
 // LOGOUT
 // ======================================================
-document.addEventListener( "keydown", function ( e ) {
-  if ( editModal.classList.contains( "hidden" ) ) return
-  if ( e.key === "Escape" ) {
-    editModal.classList.add( "hidden" )
-    return
-  }
-  if( e.key==="Tab"){
- editModal.classList.remove("hidden")   
-  }
-} )
-editTodoForm.addEventListener( "submit", async function ( e ) {
-  e.preventDefault()
-  const title =editTodoInput.value
-})
+todoListEl.addEventListener("click", function (e) {
+  if (!e.target.classList.contains("edit-btn")) return;
+  const id = e.target.id;
+  editModal.id = id;
+  editModal.classList.remove("hidden");
+});
+editTodoForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const title = editTodoInput.value.trim;
+  if (!title) return;
+});
 
 logoutBtn.addEventListener("click", async function () {
   try {
